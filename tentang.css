@@ -1,0 +1,177 @@
+/* ==== GLOBAL RESET ==== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+}
+
+/* ==== BACKGROUND ==== */
+.background-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #87cefa, #ffffff);
+    z-index: -20;
+}
+
+.background-image-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/bg-clouds.png'); /* ganti sesuai file gambar */
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    z-index: -10;
+}
+
+/* ==== CONTAINER ==== */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+/* ==== PAGE TITLE ==== */
+.page-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #333;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* ==== PAPER WRAPPER ==== */
+.paper-wrapper {
+    position: relative;
+    min-height: 400px;
+}
+
+/* ==== PAPER ==== */
+.paper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.6s ease;
+    max-height: 600px;
+    overflow-y: auto;
+    pointer-events: none; /* nonaktifkan klik untuk paper yang tidak aktif */
+}
+
+.paper.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto; /* aktifkan klik untuk paper aktif */
+}
+
+/* ==== PAPER CONTENT ==== */
+.paper-content h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.paper-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 15px;
+    text-align: justify; /* rata kiri kanan */
+}
+
+/* ==== PAGINATION BUTTONS ==== */
+.btn-next, .btn-prev {
+    display: block;
+    margin: 25px auto 0 auto; /* bawah kertas, tengah */
+    background-color: #1e90ff;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-next:hover, .btn-prev:hover {
+    background-color: #00bfff;
+    transform: scale(1.05);
+}
+
+/* ==== SCROLLBAR STYLE ==== */
+.paper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.paper::-webkit-scrollbar-thumb {
+    background-color: #1e90ff;
+    border-radius: 10px;
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 900px) {
+    .container {
+        padding: 40px 15px;
+    }
+    .page-title {
+        font-size: 32px;
+    }
+    .paper-content h2 {
+        font-size: 24px;
+    }
+    .paper-content p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 10px;
+    }
+    .page-title {
+        font-size: 28px;
+    }
+    .paper-content h2 {
+        font-size: 22px;
+    }
+    .paper-content p {
+        font-size: 14px;
+    }
+}
+
+/* ==== BACKGROUND POINTER EVENTS ==== */
+.background-layer,
+.background-image-layer {
+    pointer-events: none; /* supaya tombol di atas bisa diklik */
+}
+
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3; /* Atur transparansi awan */
+    z-index: -15; /* Di atas .background-layer tapi di bawah kontainer */
+    pointer-events: none; /* Supaya tombol bisa diklik */
+}

@@ -1,0 +1,228 @@
+/* ==== GLOBAL RESET ==== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    background-color: #000;
+}
+
+/* ==== BACKGROUND DAPUR ==== */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("assets/bg-dapur.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(0.55);
+    z-index: -10;
+}
+
+/* ==== GAME CONTAINER ==== */
+.game-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+/* ==== TITLE ==== */
+.game-title {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+.game-desc {
+    margin-bottom: 25px;
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* ==== GAME CONTENT ==== */
+.game-content {
+    margin-top: 20px;
+}
+
+/* ==== CARDS AREA ==== */
+.cards-area {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 12px;
+
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.card img {
+    width: 100%;
+    height: 90px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    border-color: #ffd86b;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.card.selected {
+    border-color: #00ff9d;
+    background: rgba(0, 255, 136, 0.25);
+    transform: scale(1.07);
+}
+
+/* ==== WAJAN AREA ==== */
+.wajan-wrapper {
+    margin-top: 20px;
+}
+
+.wajan-area {
+    width: 350px;
+    margin: 0 auto;
+}
+
+.wajan-img {
+    width: 100%;
+    animation: goyangWajan 2s infinite ease-in-out;
+}
+
+@keyframes goyangWajan {
+    0% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+    100% { transform: rotate(-2deg); }
+}
+
+/* ==== KOKI ==== */
+.koki {
+    width: 180px;
+    position: absolute;
+    right: 25px;
+    bottom: 30px;
+    animation: nafas 3s infinite ease-in-out;
+}
+
+@keyframes nafas {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+/* ==== CONTROLS ==== */
+.controls {
+    margin-top: 25px;
+}
+
+.btn-mulai {
+    background: #ffb347;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s;
+    font-weight: 600;
+    color: #000;
+}
+
+.btn-mulai:hover {
+    background: #ffd86b;
+    transform: scale(1.05);
+}
+
+.selected-count {
+    margin-top: 12px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* ==== OUTPUT MAIN ==== */
+.output-main {
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.output-main img {
+    width: 200px;
+    margin-bottom: 15px;
+}
+
+.output-main-text {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* ==== HISTORY AREA ==== */
+.hasil-area {
+    margin-top: 35px;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 12px;
+    text-align: left;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.hasil-area div {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* scrollbar */
+.hasil-area::-webkit-scrollbar {
+    width: 7px;
+}
+.hasil-area::-webkit-scrollbar-thumb {
+    background: #ffd86b;
+    border-radius: 10px;
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 900px) {
+
+    .cards-area {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .koki {
+        width: 140px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .cards-area {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wajan-area {
+        width: 250px;
+    }
+}

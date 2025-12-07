@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinoli Bakar - Beranda</title>
+
+    <!-- Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Musik background -->
+    <audio id="bgMusic" src="assets/backsound.mp3" autoplay loop style="display:none;"></audio>
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="assets/tentang.png" id="help-icon" alt="Help Icon">
+        <p class="header-title">Tentang Sinoli Bakar</p>
+    </div>
+
+    <!-- WELCOME TEXT -->
+    <div class="welcome-wrapper">
+        <marquee behavior="scroll" direction="left" class="welcome-text">
+            Selamat Datang di Games Pembuatan Sinoli Bakar Kelas C Angkatan 25 Prodi Pendidikan Biologi
+        </marquee>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div class="container">
+        <div class="button-menu">
+            <button class="btn" onclick="gotoPage('game.html')">Mulai Game</button>
+            <button class="btn" onclick="gotoPage('tutorial.html')">Tutorial</button>
+            <button class="btn" onclick="gotoPage('bahan.html')">Komposisi Sinoli Bakar</button>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>

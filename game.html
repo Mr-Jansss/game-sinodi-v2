@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Sinoli — Main</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="game.css" />
+</head>
+
+<body>
+<iframe src="mp3.html" style="display:none;" id="bgMusicFrame"></iframe>
+    <!-- Background dapur (di-style lewat CSS) -->
+    <div class="background"></div>
+
+    <div class="game-container">
+
+        <!-- Judul -->
+        <h1 class="game-title">Games Pembuatan Sinoli Bakar</h1>
+
+        <!-- Deskripsi -->
+        <p class="game-desc">
+            Silahkan memilih bahan yang benar untuk membuat sinoli bakar
+        </p>
+        <body class="bg-dapur">
+            
+        </body>
+        <!-- AREA GAME -->
+        <main class="game-content">
+
+            <!-- AREA KARTU BAHAN -->
+            <section class="cards-area" aria-label="Kartu bahan">
+
+                <!-- 5 Bahan BENAR -->
+                <div class="card" data-id="1"><img src="assets/sagu.png" alt="Sagu"></div>
+                <div class="card" data-id="2"><img src="assets/gula.png" alt="Gula Pasir"></div>
+                <div class="card" data-id="3"><img src="assets/gulamerah.png" alt="Gula Merah"></div>
+                <div class="card" data-id="4"><img src="assets/kelapaparut.png" alt="Kelapa Parut"></div>
+                <div class="card" data-id="5"><img src="assets/daun pisang.png" alt="Daun Pisang"></div>
+
+                <!-- 5 Bahan SALAH -->
+                <div class="card" data-id="6"><img src="assets/air.png" alt="Air"></div>
+                <div class="card" data-id="7"><img src="assets/garam.png" alt="Garam"></div>
+                <div class="card" data-id="8"><img src="assets/minyak goreng.png" alt="Minyak Goreng"></div>
+                <div class="card" data-id="9"><img src="assets/telur.png" alt="Telur"></div>
+                <div class="card" data-id="10"><img src="assets/cabe.png" alt="Cabe"></div>
+            </section>
+
+            <!-- AREA WAJAN -->
+            <section class="wajan-wrapper" aria-label="Wajan Area">
+                <div class="wajan-area">
+                    <img src="assets/wajan.png" class="wajan-img" alt="Wajan">
+                </div>
+            </section>
+
+            <!-- KOKI -->
+            <img src="assets/koki.png" id="koki" class="koki" alt="Koki">
+
+            <!-- TOMBOL & INFO -->
+            <div class="controls">
+                <button id="startBtn" class="btn-mulai">Mulai Memanggang</button>
+                <div class="selected-count">Dipilih: <span id="selectedCount">0</span>/5</div>
+            </div>
+
+            <!-- OUTPUT UTAMA (HASIL) -->
+            <section id="outputMain" class="output-main" aria-live="polite" style="display:none;">
+                <img id="outputMainImg" src="" alt="Hasil Memasak">
+                <p id="outputMainText" class="output-main-text"></p>
+            </section>
+
+            <!-- HISTORY HASIL -->
+            <aside id="hasilArea" class="hasil-area" aria-label="Riwayat hasil">
+                <!-- JS menambahkan log hasil -->
+            </aside>
+
+        </main>
+    </div>
+
+    <!-- JS -->
+    <script src="game.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Memainkan Games Sagu Sinoli Bakar</title>
+    <link rel="stylesheet" href="tutorial.css">
+</head>
+<body>
+    <iframe src="mp3.html" style="display:none;" id="bgMusicFrame"></iframe>
+    <!-- Background ganda -->
+    <div class="background-layer"></div>
+    <div class="pink-overlay"></div>
+
+    <!-- Kontainer utama -->
+    <div class="container">
+        <!-- Judul Halaman -->
+        <h1 class="page-title">Tutorial Memainkan Games Sagu Sinoli Bakar</h1>
+
+        <!-- Kertas / Card -->
+        <div class="paper-wrapper">
+
+            <!-- Kertas 1: Langkah-langkah -->
+            <div class="paper active" id="paper-steps">
+                <div class="paper-content">
+                    <h2>Langkah-langkah Bermain Games Sagu Sinoli Bakar</h2>
+                    <p>Berikut adalah panduan memainkan game Sagu Sinoli Bakar:</p>
+                    <ol>
+                        <li>Buka permainan dan lihat tampilan utama.</li>
+                        <li>Pilih bahan-bahan yang ingin dimasukkan ke wajan.</li>
+                        <li>Seret bahan ke wajan sesuai urutan resep.</li>
+                        <li>Tekan tombol "Mulai Memanggang" untuk memulai proses memanggang.</li>
+                        <li>Perhatikan animasi koki saat memasak bahan.</li>
+                        <li>Setelah selesai, cek hasil masakan yang telah dibuat.</li>
+                        <li>Jika ingin ulang memainkan gamenya silahkan memilih ulang bahan-bahannya</li>
+                    </ol>
+                    <p>Selamat mencoba dan nikmati proses belajar sambil bermain!</p>
+                </div>
+                <button class="btn-next">Next</button>
+            </div>
+
+            <!-- Kertas 2: Video Demo -->
+            <div class="paper" id="paper-video">
+                <div class="paper-content">
+                    <h2>Video Demo Langkah-langkah Memainkan Game Sagu Sinoli Bakar</h2>
+                    <div class="video-frame">
+                        <video src="demo.mp4" controls></video>
+                    </div>
+                </div>
+                <button class="btn-prev">Previous</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script untuk pagination -->
+    <script>
+        const papers = document.querySelectorAll('.paper');
+        let currentIndex = 0;
+
+        const btnNext = document.querySelector('#paper-steps .btn-next');
+        const btnPrev = document.querySelector('#paper-video .btn-prev');
+
+        function showPaper(index) {
+            papers.forEach((paper, i) => {
+                if(i === index){
+                    paper.classList.add('active');
+                } else {
+                    paper.classList.remove('active');
+                }
+            });
+        }
+
+        btnNext.addEventListener('click', () => {
+            if(currentIndex < papers.length - 1){
+                currentIndex++;
+                showPaper(currentIndex);
+            }
+        });
+
+        btnPrev.addEventListener('click', () => {
+            if(currentIndex > 0){
+                currentIndex--;
+                showPaper(currentIndex);
+            }
+        });
+
+        // Inisialisasi
+        showPaper(currentIndex);
+    </script>
+</body>
+</html>

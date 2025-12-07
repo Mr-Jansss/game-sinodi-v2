@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Sagu Sinoli Bakar</title>
+    <link rel="stylesheet" href="tentang.css">
+</head>
+<body>
+    <iframe src="mp3.html" style="display:none;" id="bgMusicFrame"></iframe>
+    <!-- Background ganda -->
+    <div class="background-layer"></div>
+    <!-- Gambar dimasukkan langsung di HTML supaya pasti terbaca -->
+
+    <!-- Kontainer utama -->
+    <div class="container">
+        <!-- Judul Halaman -->
+        <h1 class="page-title">Bahan-bahan dan Langkah-langkah Pembuatan Sinoli Bakar</h1>
+
+        <!-- Kertas / Card LB dan Sejarah -->
+        <div class="paper-wrapper">
+
+            <!-- Kertas 1: LB -->
+            <div class="paper active" id="paper-lb">
+                <div class="paper-content">
+                    <h2>Bahan-bahan Pembuatan Sinoli</h2>
+                    <p></p>
+                    <ol>
+                        <li>Sagu</li>
+                        <li>Gula Pasir</li>
+                        <li>Gula Merah</li>
+                        <li>Kelapa Parut</li>
+                        <li>Daun Pisang</li>
+                    </ol>
+                    </p>
+                </div>
+                <button class="btn-next">Next</button>
+            </div>
+
+            <!-- Kertas 2: Sejarah -->
+            <div class="paper" id="paper-sejarah">
+                <div class="paper-content">
+                    <h2>Berikut Langkah-langkah Membuat Sinoli:</h2>
+                    <p></p>
+                    <ol>
+                        <li>Langkah yang pertama
+    Tepung => Sagu => wadah = Di Hancurkan/DiPisahkan
+</li>
+<li>Langkah yang kedua
+    Kelapa Parut => Wadah = Di Remas Untuk Mendapatkan Santan
+</li>
+                        <li>Langkah Ketiga Komfor => Api => Kuali: proses pembakaran
+</li>
+                        <li>Langkah keempat => sagu => Gula Pasir => santan Kelapa => gula merah: Dicampur
+</li>
+                        <li>Langkah kelima
+Tepung => sagu => santan Kelapa:
+Proses Pematangan</li>
+                    </ol>
+                    <p>
+                        Sagu Sinoli Bakar siap dinikmati!
+                    </p>
+                </div>
+                <button class="btn-prev">Kembali</button>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Script untuk pagination / perpindahan kertas -->
+    <script>
+        const paperLB = document.getElementById('paper-lb');
+        const paperSejarah = document.getElementById('paper-sejarah');
+        const btnNext = paperLB.querySelector('.btn-next');
+        const btnPrev = paperSejarah.querySelector('.btn-prev');
+
+        btnNext.addEventListener('click', () => {
+            paperLB.classList.remove('active');
+            paperSejarah.classList.add('active');
+        });
+
+        btnPrev.addEventListener('click', () => {
+            paperSejarah.classList.remove('active');
+            paperLB.classList.add('active');
+        });
+    </script>
+</body>
+</html>
